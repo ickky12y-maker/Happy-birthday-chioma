@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}One Final Tribute{% endblock %}
+{% block meta %}<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="{{ url_for('static', filename='css/celebration-videos.css') }}">{% endblock %}
+{% block body %}
+<main class="birthday-page tribute-page" data-stage="11" data-slug="{{ slug }}" data-completed="{{ progress.completed_stages }}">
+  <section class="tribute-layout">
+    {% set hero_photos = personal_photos or private_photos %}{% if hero_photos %}<figure><img src="{{ url_for('user.photo',slug=slug,photo_id=hero_photos[0].id) }}" alt="{{ profile.full_name }}"><figcaption>A life that makes room for others</figcaption></figure>{% endif %}
+    <article>
+      <span class="eyebrow">One Final Tribute</span><h1>Thank You for Being You</h1>
+      <p>Today’s celebration comes together around one enduring truth: Chioma’s kindness, dedication and strength have a positive impact on the people around her. These qualities are not distant ideas. They are seen in care given, responsibilities carried and support offered consistently.</p>
+      <p>Your willingness to work, care for family, maintain order and give advice is part of the stability you provide. Your strength is made more remarkable by the warmth with which you use it. You are not only capable; you are compassionate.</p>
+      <p>In every stage of this journey, the same message has remained: you deserve appreciation. For the love in your practical actions, the generosity in your support and the discipline in your care, this celebration honours you.</p>
+      <blockquote>{{ content('closing_message', 'You are deeply loved, appreciated and celebrated. May every beautiful thing this day represents continue throughout your year.') }}</blockquote>
+      <p class="tribute-next">Before this journey closes, one special recognition waits for you.</p>
+    </article>
+  </section>
+  <section class="experience-video-card" data-video-type="cartoon" data-slug="{{ slug }}">
+    <div><span class="eyebrow">Animated Family Tribute</span><h2>A Family Story for Mum</h2><p>A lively cartoon journey where the whole family comes together to say thank you.</p></div>
+    <div class="experience-video-actions"><button type="button" data-action="watch"><i class="bi bi-play-fill"></i> Watch animation</button><button type="button" data-action="download"><i class="bi bi-download"></i> Download animation</button></div>
+  </section>
+  {% set previous_url=url_for('user.birthday_cake',slug=slug) %}{% set continue_url=url_for('user.birthday_certificate',slug=slug) %}{% include 'user/_journey_nav.html' %}
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/birthday-page.js') }}"></script><script src="{{ url_for('static', filename='js/celebration-videos.js', v=2) }}"></script>{% endblock %}

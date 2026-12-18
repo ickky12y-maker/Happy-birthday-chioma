@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Things You Enjoy{% endblock %}
+{% block meta %}<meta name="robots" content="noindex,nofollow">{% endblock %}
+{% block body %}
+<main class="birthday-page interests-page" data-stage="6" data-slug="{{ slug }}" data-completed="{{ progress.completed_stages }}">
+  <header class="interests-header"><span class="eyebrow">The Things That Feel Like Home</span><h1>What You Love and Enjoy</h1><p>The things that bring joy to a person reveal another side of their story. These are the interests and activities that belong to the colourful, caring life you live.</p></header>
+  <section class="interest-cards">
+    <article><i class="bi bi-music-note-beamed"></i><h2>Nigerian Gospel Music</h2><p>Worship and celebration through voices such as Mercy Chinwo, Sinach, Nathaniel Bassey and Tim Godfrey bring music, faith and upliftment together.</p></article>
+    <article><i class="bi bi-globe-americas"></i><h2>International Gospel</h2><p>International gospel music adds another beautiful expression to the songs you enjoy.</p></article>
+    <article><i class="bi bi-film"></i><h2>Indian Movies & TV</h2><p>Colourful storytelling, memorable characters and dramatic television programmes make Indian movies and shows an enjoyable favourite.</p></article>
+    <article><i class="bi bi-basket-fill"></i><h2>Cooking</h2><p>Cooking is both a practical gift and an expression of care, bringing nourishment and comfort to family life.</p></article>
+    <article><i class="bi bi-people-fill"></i><h2>Family Activities</h2><p>Time together remains meaningful, whether through shared duties, conversation or simple moments of connection.</p></article>
+  </section>
+  <aside class="artist-strip"><span>Mercy Chinwo</span><span>Sinach</span><span>Nathaniel Bassey</span><span>Tim Godfrey</span></aside>
+  {% set previous_url=url_for('user.birthday_reasons',slug=slug) %}{% set continue_url=url_for('user.birthday_memories',slug=slug) %}{% include 'user/_journey_nav.html' %}
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/birthday-page.js') }}"></script>{% endblock %}

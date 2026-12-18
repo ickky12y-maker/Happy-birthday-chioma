@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Meet Chioma — Birthday Journey{% endblock %}
+{% block meta %}<meta name="robots" content="noindex,nofollow">{% endblock %}
+{% block body %}
+<main class="birthday-page meet-page" data-stage="2" data-slug="{{ slug }}" data-completed="{{ progress.completed_stages }}">
+  <section class="profile-feature">
+    {% set hero_photos = personal_photos or private_photos %}{% if hero_photos %}<figure><img src="{{ url_for('user.photo', slug=slug, photo_id=hero_photos[0].id) }}" alt="{{ profile.full_name }}"><div class="photo-ribbon"><i class="bi bi-heart-fill"></i> {{ profile.full_name }}</div></figure>{% endif %}
+    <article>
+      <span class="eyebrow">The Woman</span><h1>Meet Chioma Erica Alamu</h1>
+      <p class="feature-opening">{{ content('meet_chioma_intro', profile.private_biography) }}</p>
+      <p>Chioma is described as hardworking and caring, but the true meaning of those qualities appears in the steady way she shows up for her family and responsibilities. Her warmth makes people feel welcome, while her discipline helps her face demanding days with purpose.</p>
+      <p>She is generous with support and thoughtful with advice. Her dedication is not merely about completing tasks; it is about making sure the people in her care have what they need. That combination of strength and tenderness makes her presence deeply valuable.</p>
+      <p>Family-oriented and reliable, she gives practical help with sensitivity. Her character reflects both capability and heart: a woman who works, provides, encourages and continues to care even when the day has already been long.</p>
+    </article>
+  </section>
+  <section class="quality-ribbon">
+    <div><i class="bi bi-sun-fill"></i><strong>Warm</strong><span>Her care is felt in her presence.</span></div>
+    <div><i class="bi bi-shield-check"></i><strong>Disciplined</strong><span>She meets responsibility with steadiness.</span></div>
+    <div><i class="bi bi-gift-fill"></i><strong>Generous</strong><span>She gives support and practical help.</span></div>
+  </section>
+  {% set previous_url=url_for('user.birthday_welcome',slug=slug) %}{% set continue_url=url_for('user.birthday_family',slug=slug) %}{% include 'user/_journey_nav.html' %}
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/birthday-page.js') }}"></script>{% endblock %}

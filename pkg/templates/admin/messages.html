@@ -1,0 +1,5 @@
+{% extends 'admin/base.html' %}{% block content %}
+<div class="page-heading"><h1>Birthday Messages</h1></div>
+<form class="filters"><input name="search" class="form-control" value="{{ search }}" placeholder="Search messages"><button class="btn btn-outline-primary">Search</button></form>
+<div class="message-list">{% for item in birthday_messages %}<article class="panel"><div><strong>{{ item['name'] }}</strong><small>{{ item['created_at'].strftime('%d %b %Y, %I:%M %p') }}</small></div><p>{{ item['message'] }}</p>{% if item['photo_path'] %}<span class="badge bg-secondary">Optional photograph submitted</span>{% endif %}<form method="post" action="{{ url_for('admin.delete_message', message_id=item['id']) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="icon-btn danger" data-confirm="Delete this birthday message?"><i class="bi bi-trash"></i></button></form></article>{% else %}<p class="empty-state">No birthday messages yet.</p>{% endfor %}</div>
+{% endblock %}

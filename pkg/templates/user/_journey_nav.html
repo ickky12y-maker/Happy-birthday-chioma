@@ -1,0 +1,12 @@
+<nav class="journey-nav" aria-label="Birthday journey navigation">
+  {% if previous_url %}
+  <a class="journey-button journey-previous" href="{{ previous_url }}"><i class="bi bi-arrow-left"></i><span>Previous</span></a>
+  {% else %}
+  <span></span>
+  {% endif %}
+  {% if continue_url %}
+  <a class="journey-button journey-continue" href="{{ continue_url }}" data-next-stage="{{ stage }}" data-save-progress><span>Continue</span><i class="bi bi-arrow-right"></i></a>
+  {% elif final_url %}
+  <a class="journey-button journey-continue" href="{{ final_url }}" data-next-stage="{{ stage }}" data-save-progress><span>{{ final_label or 'Continue' }}</span><i class="bi bi-arrow-right"></i></a>
+  {% endif %}
+</nav>

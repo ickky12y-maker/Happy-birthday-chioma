@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Beautiful Memories in Pictures{% endblock %}
+{% block meta %}<link rel="stylesheet" href="{{ url_for('static', filename='css/celebration-videos.css') }}">{% endblock %}
+{% block body %}
+<main class="public-page public-memories">
+  <div class="public-progress"><span>Celebrating Chioma</span><strong>5 of 9</strong><i><b style="width:55.5%"></b></i></div>
+  <header><span class="public-eyebrow">Photo Memories</span><h1>BEAUTIFUL MEMORIES IN PICTURES</h1><p>Every photograph holds a small piece of a much larger story. These approved moments celebrate Chioma through smiles, treasured occasions and the people who share life with her.</p></header>
+  {% set slides = [] %}
+  {% for photo in photos %}
+    {% set _ = slides.append({'src': url_for('user.photo',slug=slug,photo_id=photo.id), 'caption': photo.caption or 'A beautiful moment'}) %}
+  {% endfor %}
+  {% if slides %}
+  <section class="public-photo-slideshow" data-slides='{{ slides|tojson }}' aria-label="Public photo memories slideshow">
+    <figure><img class="public-slideshow-image" alt="Public memory"><figcaption></figcaption></figure>
+    <div class="public-slideshow-controls">
+      <button type="button" data-action="previous" aria-label="Previous photograph"><i class="bi bi-chevron-left"></i></button>
+      <button type="button" data-action="toggle" aria-pressed="false"><i class="bi bi-pause-fill"></i><span>Pause</span></button>
+      <button type="button" data-action="next" aria-label="Next photograph"><i class="bi bi-chevron-right"></i></button>
+      <span class="public-slideshow-counter" aria-live="polite"></span>
+    </div>
+  </section>
+  {% else %}<div class="public-gallery-empty"><i class="bi bi-images"></i><h2>Beautiful memories are coming soon</h2><p>Approved photographs will appear here without displaying private photo collections.</p></div>{% endif %}
+  <section class="experience-video-card" data-video-type="photo" data-slides='{{ slides|tojson }}' data-slug="{{ slug }}">
+    <div><span class="eyebrow">Photo Story</span><h2>Her Story in Pictures</h2><p>A photo film with smooth transitions and your celebration music.</p></div>
+    <div class="experience-video-actions"><button type="button" data-action="watch"><i class="bi bi-play-fill"></i> Watch video</button><button type="button" data-action="download"><i class="bi bi-download"></i> Download video</button></div>
+  </section>
+  <section class="public-photo-gallery" id="publicPhotoGallery" hidden>
+    {% for photo in photos %}
+    <button type="button" class="public-gallery-photo" data-photo-src="{{ url_for('user.photo',slug=slug,photo_id=photo.id) }}" data-photo-caption="{{ photo.caption }}">
+      <img src="{{ url_for('user.photo',slug=slug,photo_id=photo.id) }}" alt="{{ photo.caption or 'Approved birthday photograph' }}" loading="lazy"><span>{{ photo.caption or 'A beautiful moment' }}</span>
+    </button>
+    {% else %}<div class="public-gallery-empty"><i class="bi bi-images"></i><h2>Beautiful memories are coming soon</h2><p>Approved photographs will appear here without displaying private photo collections.</p></div>{% endfor %}
+  </section>
+  <p class="public-closing">May these pictures be reminders of joy shared, relationships treasured and many more beautiful moments still to come.</p>
+  {% set stage=5 %}{% include 'user/_public_nav.html' %}
+</main>
+<div class="public-lightbox" id="publicLightbox" hidden><button type="button" class="public-lightbox-close" aria-label="Close">×</button><button type="button" class="public-lightbox-prev" aria-label="Previous">‹</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="public-lightbox-next" aria-label="Next">›</button></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/public.js') }}"></script><script src="{{ url_for('static', filename='js/celebration-videos.js', v=2) }}"></script>{% endblock %}

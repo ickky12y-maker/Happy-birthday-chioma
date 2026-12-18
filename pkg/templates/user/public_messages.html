@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Leave a Birthday Message{% endblock %}
+{% block body %}
+<main class="public-page public-message-form-page">
+  <div class="public-progress"><span>Celebrating Chioma</span><strong>7 of 9</strong><i><b style="width:77.7%"></b></i></div>
+  <section class="public-message-layout">
+    <article class="public-message-intro">
+      <span class="public-eyebrow">Birthday Wishes</span><h1>LEAVE A BIRTHDAY MESSAGE</h1>
+      <p>Your words can become part of a collection of love and appreciation for Chioma. Whether you share a blessing, a memory or simply a warm wish, every genuine message helps make this celebration more memorable.</p>
+      <p>Write from the heart. Keep the message kind and celebratory, add your name, and upload an optional photograph if you would like the wall to remember your wish with a picture.</p>
+      <div class="message-guides"><span><i class="bi bi-heart-fill"></i> Personal</span><span><i class="bi bi-stars"></i> Positive</span><span><i class="bi bi-shield-check"></i> Respectful</span></div>
+    </article>
+    <form method="post" action="{{ url_for('user.submit_message',slug=slug) }}" enctype="multipart/form-data" class="public-birthday-form">
+      {{ form.hidden_tag() }}
+      <label for="name"><i class="bi bi-person-fill"></i> Your name</label>{{ form.name(class='form-control',id='name',placeholder='Enter your name') }}
+      <label for="message"><i class="bi bi-chat-heart-fill"></i> Your birthday message</label>{{ form.message(class='form-control',id='message',rows=6,placeholder='Write your birthday wish…') }}
+      <label for="photo"><i class="bi bi-camera-fill"></i> Optional photograph</label>{{ form.photo(class='form-control',id='photo') }}
+      <button type="submit" class="public-submit"><i class="bi bi-send-fill"></i> Share your message</button>
+    </form>
+  </section>
+  {% set stage=7 %}{% include 'user/_public_nav.html' %}
+</main>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Her Beautiful Qualities{% endblock %}
+{% block body %}
+<main class="public-page public-qualities">
+  <div class="public-progress"><span>Celebrating Chioma</span><strong>4 of 9</strong><i><b style="width:44.4%"></b></i></div>
+  <section class="qualities-layout">
+    <article>
+      <span class="public-eyebrow">Her Beautiful Qualities</span><h1>THE HEART OF HER CHARACTER</h1>
+      <p>Chioma’s positive influence begins with a hardworking spirit. She takes responsibility seriously and contributes practical effort to the people and family around her. That effort is not empty busyness; it reflects care, purpose and commitment to progress.</p>
+      <p>Her kindness gives her strength a gentle character. She considers others, offers advice and provides support where it is needed. Her generosity shows that she understands care to be something active: something expressed through help, encouragement and dependable action.</p>
+      <p>Discipline is another important part of who she is. It helps her maintain standards and continue working through demanding circumstances. Combined with warmth, that discipline makes her both respected and approachable.</p>
+      <p>Together, these qualities create a positive influence. Chioma reminds the people around her that love can be practical, reliability can be comforting and a caring person can change ordinary life for the better.</p>
+    </article>
+    <aside>
+      {% if photos %}<figure><img src="{{ url_for('user.photo',slug=slug,photo_id=photos[0].id) }}" alt="Chioma Erica Alamu"></figure>{% endif %}
+      <div class="quality-note"><i class="bi bi-stars"></i><strong>Dedicated in action</strong><span>Warm in heart</span></div>
+    </aside>
+  </section>
+  {% set stage=4 %}{% include 'user/_public_nav.html' %}
+</main>
+{% endblock %}

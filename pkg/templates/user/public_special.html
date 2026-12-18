@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}What Makes Her Special{% endblock %}
+{% block body %}
+<main class="public-page public-special">
+  <div class="public-progress"><span>Celebrating Chioma</span><strong>3 of 9</strong><i><b style="width:33.3%"></b></i></div>
+  <header><span class="public-eyebrow">Appreciation</span><h1>WHAT MAKES HER SPECIAL?</h1><p>Chioma’s special qualities are expressed through the way she cares, works and supports others. They create a lasting difference because they are connected to genuine character.</p></header>
+  <section class="public-card-grid">
+    {% for card in cards %}
+    <article style="--card-accent:{{ ['#b84c70','#d4af37','#80558a','#5d91a8','#cf7d52','#7a1835'][loop.index0 % 6] }}"><i class="bi {{ card.icon }}"></i><h2>{{ card.title }}</h2><p>{{ card.body }}</p></article>
+    {% else %}
+    <article><i class="bi bi-heart-fill"></i><h2>Kindness</h2><p>Chioma’s kindness is seen in her concern for people and her willingness to make others feel cared for.</p></article>
+    <article><i class="bi bi-hammer"></i><h2>Dedication</h2><p>Her dedication appears in the consistency with which she carries responsibilities and supports her family.</p></article>
+    <article><i class="bi bi-shield-fill-check"></i><h2>Strength</h2><p>She brings steadiness to difficult moments and remains dependable even when demands are high.</p></article>
+    <article><i class="bi bi-gift-fill"></i><h2>Generosity</h2><p>Her generosity includes practical help, thoughtful support and the care she freely gives to others.</p></article>
+    <article><i class="bi bi-sliders"></i><h2>Discipline</h2><p>Her disciplined nature helps her remain focused, responsible and committed to what needs to be done.</p></article>
+    <article><i class="bi bi-person-heart"></i><h2>Warmth</h2><p>Her warmth makes people feel welcome and strengthens the relationships around her.</p></article>
+    {% endfor %}
+  </section>
+  <p class="public-closing">The beauty of these qualities is that they work together: kindness strengthens care, dedication gives effort purpose and strength provides the steadiness behind every promise kept.</p>
+  {% set stage=3 %}{% include 'user/_public_nav.html' %}
+</main>
+{% endblock %}

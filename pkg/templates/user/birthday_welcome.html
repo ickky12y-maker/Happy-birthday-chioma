@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Happy Birthday — {{ profile.full_name }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex,nofollow">{% endblock %}
+{% block body %}
+<main class="birthday-page welcome-page" data-stage="1" data-slug="{{ slug }}" data-completed="{{ progress.completed_stages }}">
+  <div class="welcome-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <section class="welcome-split">
+    {% set hero_photos = personal_photos or private_photos %}
+    {% if hero_photos %}
+    <figure class="welcome-portrait"><img src="{{ url_for('user.photo', slug=slug, photo_id=hero_photos[0].id) }}" alt="{{ profile.full_name }}"><figcaption><i class="bi bi-stars"></i> A day set apart for you</figcaption></figure>
+    {% endif %}
+    <div class="welcome-copy">
+      <span class="eyebrow">A Beautiful Birthday Journey</span>
+      <h1>HAPPY BIRTHDAY,<br><strong>{{ profile.full_name }}!</strong></h1>
+      <p class="welcome-lead">{{ content('welcome_message', 'Today is a celebration of the care, strength, warmth and dedication you bring to the people around you.') }}</p>
+      <p>This experience brings together heartfelt words, treasured photographs and a collection of moments created especially for you. Take your time in each chapter, enjoy every detail, and let this day remind you how deeply you are appreciated.</p>
+      <p>There are stories of family, gratitude, personal meaning and celebration waiting inside. Welcome to a birthday journey made with love.</p>
+    </div>
+  </section>
+  {% set previous_url = none %}
+  {% set continue_url = url_for('user.birthday_meet', slug=slug) %}
+  {% include 'user/_journey_nav.html' %}
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/birthday-page.js') }}"></script>{% endblock %}

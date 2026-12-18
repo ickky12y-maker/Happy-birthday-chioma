@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Family Memories{% endblock %}
+{% block meta %}<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="{{ url_for('static', filename='css/family-memories.css', v=3) }}">{% endblock %}
+{% block body %}
+<main class="birthday-page memories-page">
+  <header class="gallery-header"><span class="eyebrow">Treasured Moments</span><h1>Family Memories</h1><p>A collection of moments filled with love, laughter and the people who make a family.</p></header>
+  {% if slides %}
+  <section class="family-memory-slideshow" data-slides='{{ slides|tojson }}' aria-label="Family memories slideshow">
+    <figure><img class="family-memory-image" alt="A treasured family memory"><figcaption></figcaption></figure>
+    <div class="family-memory-controls">
+      <button type="button" data-action="previous" aria-label="Previous photograph">Previous</button>
+      <button type="button" data-action="toggle" aria-pressed="false">Pause slideshow</button>
+      <button type="button" data-action="next" aria-label="Next photograph">Next</button>
+      <button type="button" data-action="fullscreen">Full screen</button>
+      <span class="family-memory-counter" aria-live="polite"></span>
+    </div>
+  </section>
+  {% else %}<div class="gallery-empty"><i class="bi bi-images"></i><p>Family photographs will appear here when they are added to the Photo Library.</p></div>{% endif %}
+  <p class="gallery-closing">Every photograph is a reminder of the love and memories shared together.</p>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/family-memories.js') }}"></script>{% endblock %}

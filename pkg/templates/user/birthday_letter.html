@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}A Letter from My Heart{% endblock %}
+{% block meta %}<meta name="robots" content="noindex,nofollow">{% endblock %}
+{% block body %}
+<main class="birthday-page letter-page" data-stage="8" data-slug="{{ slug }}" data-completed="{{ progress.completed_stages }}">
+  <div class="letter-shell">
+    {% set hero_photos = personal_photos or private_photos %}{% if hero_photos %}<figure class="letter-photo"><img src="{{ url_for('user.photo',slug=slug,photo_id=hero_photos[0].id) }}" alt="{{ profile.full_name }}"><figcaption>With love and gratitude</figcaption></figure>{% endif %}
+    <article class="personal-letter">
+      <span class="eyebrow">A Letter from My Heart</span><h1>Dear Chioma,</h1>
+      {% set letter = content('birthday_letter') %}
+      {{ letter|replace('\n\n','</p><p>')|replace('\n','<br>')|safe }}
+      {% if not letter %}<p>Dear Chioma,</p><p>I am deeply grateful for your care, support and love throughout my education and upbringing. You have been a woman of strength, kindness and dedication, and I remain thankful for the role you continue to play in my life.</p><p>Your support gave me opportunities that mattered, and your concern made difficult stages easier to face. I respect the strength with which you work, care for family and remain present for the people around you.</p><p>Happy birthday. May this new season bring peace, joy, good health and continued progress. Congratulations on your recent promotion. May the effort and dedication you carry into every responsibility continue to open doors for meaningful success.</p><p>Thank you for being an important part of my story. With love and gratitude.</p>{% endif %}
+    </article>
+  </div>
+  {% set previous_url=url_for('user.birthday_memories',slug=slug) %}{% set continue_url=url_for('user.birthday_blessings',slug=slug) %}{% include 'user/_journey_nav.html' %}
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/birthday-page.js') }}"></script>{% endblock %}

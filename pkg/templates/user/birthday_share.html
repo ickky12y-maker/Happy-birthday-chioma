@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Share Your Celebration{% endblock %}
+{% block meta %}<meta name="robots" content="noindex,nofollow">{% endblock %}
+{% block body %}
+<main class="birthday-page share-page" data-stage="13" data-slug="{{ slug }}" data-completed="{{ progress.completed_stages }}">
+  <section class="share-surprise">
+    <div class="share-balloons" aria-hidden="true"><i></i><i></i><i></i></div>
+    <span class="eyebrow">The Final Surprise</span>
+    <h1>YOUR CELEBRATION DOESN’T END HERE! <i class="bi bi-heart-fill"></i></h1>
+    <p class="share-lead">Someone as wonderful as you deserves to be celebrated beyond these pages. Your friends, loved ones and the people who appreciate you can now join in celebrating you.</p>
+    <p>The public celebration is ready. Send the link, invite everyone to leave a warm birthday message and let your day be filled by the people who care about you.</p>
+    <div class="share-link-box"><i class="bi bi-link-45deg"></i><input id="publicCelebrationUrl" value="{{ public_url }}" readonly aria-label="Public celebration URL"></div>
+    <div class="share-actions">
+      <button type="button" class="share-button copy" id="copyCelebrationLink" data-link="{{ public_url }}"><i class="bi bi-copy"></i> Copy celebration link</button>
+      <a class="share-button" href="{{ url_for('user.celebrate',slug=slug) }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open my celebration page</a>
+      <a class="share-button preview" href="{{ url_for('user.celebrate',slug=slug) }}" target="_blank" rel="noopener"><i class="bi bi-eye-fill"></i> Preview as my friends will see it</a>
+      <button type="button" class="share-button native" id="nativeShare" data-link="{{ public_url }}" data-title="Celebrate {{ profile.full_name }}"><i class="bi bi-share-fill"></i> Share</button>
+    </div>
+  </section>
+  <section class="private-wishes" aria-labelledby="privateWishesHeading">
+    <header class="private-wishes-heading">
+      <span class="eyebrow">Words From Loved Ones</span>
+      <h2 id="privateWishesHeading">Birthday Wishes for You</h2>
+      <p>These kind words were shared by the people who joined your celebration. Take a moment to read how much you are loved.</p>
+    </header>
+    {% if messages %}
+    <div class="private-wishes-grid">
+      {% for item in messages %}
+      <article class="private-wish-card">
+        <div class="private-wish-author">
+          <span class="private-wish-avatar">{{ item.name[:1]|upper }}</span>
+          <div><strong>{{ item.name }}</strong><small>{{ item.created_at.strftime('%d %b %Y') }}</small></div>
+        </div>
+        {% if item.photo_path %}<span class="private-wish-photo"><i class="bi bi-camera-fill"></i> Photograph attached</span>{% endif %}
+        <p>{{ item.message }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="private-wishes-empty">Birthday wishes will appear here as your friends and family share them.</p>
+    {% endif %}
+  </section>
+  {% set previous_url=url_for('user.birthday_certificate',slug=slug) %}{% set continue_url=none %}{% include 'user/_journey_nav.html' %}
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/birthday-page.js') }}"></script>{% endblock %}

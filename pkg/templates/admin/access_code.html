@@ -1,0 +1,20 @@
+{% extends 'admin/base.html' %}
+{% block title %}Birthday Access Code{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Private experience</span><h1>Birthday Access Code</h1></div></div>
+<section class="panel form-panel">
+  <p>The existing birth-year code remains protected by its one-way hash. Only a new code selected here can be displayed later; changing it does not reset visitor progress.</p>
+  {% if code_status == 'key_missing' %}<div class="alert alert-warning">APP_ENCRYPTION_KEY is not configured. Existing encrypted code cannot be shown, and a new code cannot be saved.</div>
+  {% elif code_status == 'key_invalid' %}<div class="alert alert-danger">The stored code could not be decrypted. Configure the original APP_ENCRYPTION_KEY or choose a replacement below.</div>
+  {% endif %}
+  {% if code %}
+  <div class="mb-4"><label for="currentAccessCode">Current configured code</label><div class="input-group"><input id="currentAccessCode" class="form-control" type="password" value="{{ code }}" readonly><button class="btn btn-outline-secondary" type="button" data-toggle-password="currentAccessCode">Show</button></div></div>
+  {% else %}<p>No encrypted code is available for display. The original legacy code cannot be recovered from its hash.</p>{% endif %}
+  <h2>Choose a new code</h2>
+  <form method="post">{{ form.hidden_tag() }}
+    <div class="mb-3"><label for="{{ form.new_access_code.id }}">{{ form.new_access_code.label.text }}</label>{{ form.new_access_code(class='form-control', autocomplete='new-password') }}{% for error in form.new_access_code.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}</div>
+    <div class="mb-3"><label for="{{ form.confirm_access_code.id }}">{{ form.confirm_access_code.label.text }}</label>{{ form.confirm_access_code(class='form-control', autocomplete='new-password') }}{% for error in form.confirm_access_code.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}</div>
+    <button class="btn btn-primary" type="submit" data-confirm="This replaces the birthday access code. Existing visitor progress will remain unchanged.">Save new code</button>
+  </form>
+</section>
+{% endblock %}

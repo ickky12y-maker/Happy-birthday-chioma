@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}Welcome to Chioma’s Birthday Experience{% endblock %}
+{% block meta %}<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="{{ url_for('static', filename='css/waiting.css') }}" data-page-style>{% endblock %}
+{% block body %}
+<div class="waiting-intro" id="waitingIntro" aria-hidden="true">
+  <div class="waiting-intro-card">
+    <span class="intro-kicker">A special moment is waiting</span>
+    <strong class="intro-word intro-word-one">YOU</strong>
+    <strong class="intro-word intro-word-two">ARE</strong>
+    <strong class="intro-word intro-word-three">CELEBRATED</strong>
+  </div>
+</div>
+<main class="waiting-room" id="waitingRoom">
+    <div class="waiting-gradient-layer" aria-hidden="true"></div>
+    <div class="waiting-glow-layer" aria-hidden="true"></div>
+    <div class="waiting-decorations" aria-hidden="true">
+        <span class="balloon balloon-one"></span>
+        <span class="balloon balloon-two"></span>
+        <span class="balloon balloon-three"></span>
+        <span class="decor-flower flower-one">✿</span>
+        <span class="decor-flower flower-two">❀</span>
+        <span class="decor-star star-one">✦</span>
+        <span class="decor-star star-two">✦</span>
+        <span class="decor-ribbon ribbon-one"></span>
+        <span class="decor-ribbon ribbon-two"></span>
+    </div>
+
+    <div class="waiting-featured-photo" id="waitingFeaturedPhoto" data-slug="{{ slug }}" data-photo-ids='{{ photos|map(attribute='id')|list|tojson }}'>
+        <div class="featured-frame">
+            {% if photos %}
+            <img id="featuredPhotoImage" src="{{ url_for('user.photo', slug=slug, photo_id=photos[0].id) }}" alt="Chioma Erica Alamu">
+            <div class="waiting-photo-fallback" id="waitingPhotoFallback" hidden><i class="bi bi-heart-fill"></i><span>Celebrating Chioma</span></div>
+            {% else %}
+            <div class="waiting-photo-fallback" id="waitingPhotoFallback"><i class="bi bi-heart-fill"></i><span>Celebrating Chioma</span></div>
+            {% endif %}
+        </div>
+        {% if photos|length > 1 %}
+        <div class="photo-orbit" id="waitingPhotos">
+            {% for photo in photos[:8] %}
+            <button type="button" data-src="{{ url_for('user.photo', slug=slug, photo_id=photo.id) }}" aria-label="View birthday photograph" {% if loop.first %}aria-current="true"{% endif %}>
+                <img src="{{ url_for('user.photo', slug=slug, photo_id=photo.id) }}" alt="Chioma Erica Alamu" loading="lazy">
+            </button>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <section class="waiting-hero">
+        <div class="waiting-name-panel">
+            <span class="waiting-eyebrow">A Birthday Moment for</span>
+            <h1>CHIOMA ERICA ALAMU</h1>
+            <div class="waiting-message" id="waitingMessage"{% if waiting_messages %} data-messages='{{ waiting_messages|map(attribute='message')|list|tojson }}'{% endif %}>
+                {% if waiting_messages %}{{ waiting_messages[0].message }}{% else %}Something beautiful is coming…{% endif %}
+            </div>
+            {% if birthday_access_ready %}
+            <p class="unlock-instructions">Your birthday experience is ready for you.</p>
+            <a class="waiting-enter-button" href="{{ url_for('user.private_experience', slug=slug) }}"><i class="bi bi-stars"></i> Explore your birthday experience</a>
+            {% else %}
+            <p class="unlock-instructions">When the countdown reaches zero, enter your birth year to unlock your birthday experience.</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <div class="countdown" data-unlock="{{ unlock_timestamp }}" aria-label="Time until the birthday celebration">
+        <div><strong id="days">0</strong><span>Days</span></div>
+        <div><strong id="hours">00</strong><span>Hours</span></div>
+        <div><strong id="minutes">00</strong><span>Minutes</span></div>
+        <div><strong id="seconds">00</strong><span>Seconds</span></div>
+    </div>
+
+    <div class="waiting-cake" aria-label="Birthday cake with three candles">
+        <div class="cake-candle candle-one"><i></i></div>
+        <div class="cake-candle candle-two"><i></i></div>
+        <div class="cake-candle candle-three"><i></i></div>
+        <div class="cake-top"></div>
+        <div class="cake-layer cake-layer-one"></div>
+        <div class="cake-layer cake-layer-two"></div>
+        <div class="cake-plate"></div>
+    </div>
+    <div class="waiting-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/waiting.js') }}"></script>{% endblock %}

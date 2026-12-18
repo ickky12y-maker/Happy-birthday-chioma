@@ -1,0 +1,36 @@
+{% extends 'admin/base.html' %}
+{% block title %}Experience Sharing{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Bearer links</span><h1>Experience Sharing</h1></div></div>
+<p>Each link can be disabled immediately. Rotating a link revokes its previous token. Private sharing still requires the birthday unlock and access code.</p>
+<div class="panel">
+  {% for item in items %}
+  <article class="sharing-item">
+    <h2>{{ item.kind|title }} experience</h2>
+    <p>Status: <strong>{{ 'Enabled' if item.enabled else 'Disabled' }}</strong></p>
+    {% if item.link %}<div class="input-group mb-3"><input class="form-control" id="share-{{ item.kind }}" value="{{ item.link }}" readonly><button class="btn btn-outline-secondary" type="button" data-copy-link="share-{{ item.kind }}">Copy link</button></div>
+    {% elif item.link_error %}<p class="text-danger">{{ item.link_error }}</p>
+    {% elif item.kind != 'public' %}<p>No link generated yet.</p>{% endif %}
+    {% if item.kind == 'private' %}<p>This link opens the normal unlock flow; it does not bypass the date or access-code checks.</p>
+    {% elif item.kind == 'family' %}<p>This bearer link shows enabled family photographs. Revoke it to block both the slideshow and photo requests.</p>
+    {% elif item.kind == 'waiting' %}<p>This link opens the waiting room without granting access to the private experience.</p>
+    {% else %}<p>The public celebration URL is controlled here.</p>{% endif %}
+    <div class="d-flex flex-wrap gap-2">
+      <form method="post" action="{{ url_for('admin.rotate_share', kind=item.kind) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-primary" type="submit">{{ 'Enable public link' if item.kind == 'public' and not item.enabled else ('Rotate link' if item.kind != 'public' else 'Refresh link status') }}</button></form>
+      {% if item.kind != 'public' and item.share and item.share.token_hash %}
+      <form method="post" action="{{ url_for('admin.toggle_share', kind=item.kind) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-secondary" type="submit">{{ 'Disable link' if item.enabled else 'Enable link' }}</button></form>
+      {% elif item.kind == 'public' and item.share %}
+      <form method="post" action="{{ url_for('admin.toggle_share', kind=item.kind) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-secondary" type="submit">{{ 'Disable link' if item.enabled else 'Enable link' }}</button></form>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+<div class="panel mt-4">
+  <h2>Preview the full experience</h2>
+  <p>Preview runs do not alter the birthday date, access code or saved visitor progress. Exit preview restores the prior session state.</p>
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.preview_waiting') }}">Preview waiting room</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.preview_birthday') }}">Preview unlock flow</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.preview_public') }}">Preview public celebration</a>
+</div>
+{% endblock %}

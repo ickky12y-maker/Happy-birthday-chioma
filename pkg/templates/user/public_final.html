@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Grand Birthday Finale — Chioma Erica Alamu{% endblock %}
+{% block body %}
+<main class="public-page public-final">
+  <div class="public-progress"><span>Celebrating Chioma</span><strong>9 of 9</strong><i><b style="width:100%"></b></i></div>
+  <section class="public-final-layout">
+    {% if photos %}<figure><img src="{{ url_for('user.photo',slug=slug,photo_id=photos[0].id) }}" alt="Chioma Erica Alamu"><div class="final-halo"></div></figure>{% endif %}
+    <article>
+      <span class="public-eyebrow">Grand Finale</span><h1>HAPPY BIRTHDAY ONCE AGAIN, CHIOMA ERICA ALAMU! <i class="bi bi-heart-fill"></i></h1>
+      <p>May this birthday be remembered for the love surrounding you, the smiles shared and the appreciation expressed by everyone who knows your heart.</p>
+      <p>You are celebrated for your kindness, dedication, warmth and hardworking spirit. May the year ahead bring good health, peace, fulfilment and beautiful opportunities. May every effort you make continue to produce joy and progress.</p>
+      <p>Thank you to every visitor who joined this celebration and added a kind word. This experience is a small gift of gratitude for a woman whose care and positive influence deserve to be honoured.</p>
+    </article>
+  </section>
+  <div class="public-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  {% if celebration_menu_unlocked %}
+  <section class="public-celebration-menu">
+    <span>CELEBRATION MENU</span><h2>Revisit every beautiful moment</h2>
+    <div>
+      <a href="{{ url_for('user.public_welcome',slug=slug) }}"><i class="bi bi-stars"></i> Welcome</a>
+      <a href="{{ url_for('user.public_meet',slug=slug) }}"><i class="bi bi-person-heart"></i> Meet Chioma</a>
+      <a href="{{ url_for('user.public_special',slug=slug) }}"><i class="bi bi-gift-fill"></i> Special Qualities</a>
+      <a href="{{ url_for('user.public_memories',slug=slug) }}"><i class="bi bi-camera-fill"></i> Photo Memories</a>
+      <a href="{{ url_for('user.public_message_form',slug=slug) }}"><i class="bi bi-chat-heart-fill"></i> Leave a Wish</a>
+      <a href="{{ url_for('user.public_message_wall',slug=slug) }}"><i class="bi bi-chat-square-heart-fill"></i> Message Wall</a>
+    </div>
+  </section>
+  {% endif %}
+  {% set stage=9 %}{% include 'user/_public_nav.html' %}
+</main>
+{% endblock %}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{% block title %}Chioma Erica Alamu{% endblock %}</title>
+    {% block meta %}{% endblock %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap-icons/font/bootstrap-icons.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=9) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/photo-frames.css', v=3) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/music-player.css') }}">
+</head>
+
+<body>
+    {% if admin_preview %}
+    <div class="admin-preview-banner">
+        <span><i class="bi bi-eye-fill"></i> {% if admin_unlock_preview %}ADMIN UNLOCK-FLOW PREVIEW — settings and celebrant progress are unchanged{% else %}ADMIN PREVIEW — no celebrant progress will be changed{% endif %}</span>
+        <a href="{{ url_for('admin.preview_exit') }}">Exit Preview</a>
+    </div>
+    {% endif %}
+    {% with messages=get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-stack">
+        {% for category,message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+    <div id="persistentPageContent">
+        {% block body %}{% endblock %}
+    </div>
+    <aside class="music-player" id="birthdayMusicPlayer" hidden aria-label="Birthday music controls">
+        <span class="music-icon" id="musicIndicator" aria-label="Music is playing" role="status"><i class="bi bi-music-note-beamed"></i></span>
+        <button type="button" class="music-toggle" id="musicToggle" aria-label="Pause music" hidden>
+            <i class="bi bi-pause-fill"></i>
+        </button>
+    </aside>
+    <aside class="now-playing" id="nowPlayingNotification" hidden>
+        <span>♫ NOW PLAYING</span>
+        <strong id="nowPlayingTitle"></strong>
+        <small id="nowPlayingArtist"></small>
+    </aside>
+    <button class="music-start-experience" id="musicStartExperience" hidden>
+        <i class="bi bi-music-note-beamed"></i><span>Tap play to enjoy the experience</span>
+        <small>Your browser blocked automatic playback.</small>
+    </button>
+    <script src="{{ url_for('static', filename='bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/music-navigation.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/player.js', v=2) }}" data-playlist="/{{ slug }}/api/music"></script>
+    <div id="persistentPageScripts">{% block scripts %}{% endblock %}</div>
+</body>
+
+</html>

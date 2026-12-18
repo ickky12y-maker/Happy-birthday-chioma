@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}A Son’s Gratitude{% endblock %}
+{% block meta %}<meta name="robots" content="noindex,nofollow">{% endblock %}
+{% block body %}
+<main class="birthday-page story-page" data-stage="4" data-slug="{{ slug }}" data-completed="{{ progress.completed_stages }}">
+  <section class="story-layout">
+    {% set hero_photos = personal_photos or private_photos %}<div class="story-portrait">{% if hero_photos %}<img src="{{ url_for('user.photo', slug=slug, photo_id=hero_photos[0].id) }}" alt="A treasured photograph">{% endif %}<span><i class="bi bi-heart-fill"></i> Grateful heart</span></div>
+    <article>
+      <span class="eyebrow">From Your Son</span><h1>A Message to My Mother</h1>
+      <p>{{ content('private_story', 'Mom, thank you for the love, guidance and support you have given me. You have been there through every stage of my life, encouraging me to keep learning, growing and believing in myself.\nYour sacrifices and the many ways you show up for me mean more than I can put into words. I carry your lessons with me, and I will always be grateful for the care and strength you have given me.\nThank you for being my mother, standing by me and always wanting the best for me. I love you, Mom. Happy birthday.')|replace('\n','</p><p>')|safe }}</p>
+    </article>
+  </section>
+  {% set previous_url=url_for('user.birthday_family',slug=slug) %}{% set continue_url=url_for('user.birthday_reasons',slug=slug) %}{% include 'user/_journey_nav.html' %}
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/birthday-page.js') }}"></script>{% endblock %}

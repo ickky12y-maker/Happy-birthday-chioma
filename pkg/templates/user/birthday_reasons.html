@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Reasons You Are Special{% endblock %}
+{% block meta %}<meta name="robots" content="noindex,nofollow">{% endblock %}
+{% block body %}
+<main class="birthday-page reasons-page" data-stage="5" data-slug="{{ slug }}" data-completed="{{ progress.completed_stages }}">
+  <header class="page-heading-feature"><span class="eyebrow">A Beautiful Appreciation</span><h1>The Reasons You Are So Special</h1><p>Every quality in this page reflects something meaningful that others can feel because of the way you care, serve and show up.</p></header>
+  <div class="reason-layout">
+    <section class="reason-grid">
+      <article class="reason-card rose"><i class="bi bi-heart-fill"></i><h2>Kindness</h2><p>Your kindness appears in the attention you give to needs and the care you extend to the people around you.</p></article>
+      <article class="reason-card gold"><i class="bi bi-lightning-charge-fill"></i><h2>Strength</h2><p>You handle responsibility with steady courage, continuing to provide support even during demanding seasons.</p></article>
+      <article class="reason-card purple"><i class="bi bi-diagram-3-fill"></i><h2>Dedication</h2><p>Your commitment to family is reflected in the many practical choices you make each day.</p></article>
+      <article class="reason-card blue"><i class="bi bi-gift-fill"></i><h2>Generosity</h2><p>You share support, advice and care in ways that make life better for others.</p></article>
+      {% for card in cards[:4] %}<article class="reason-card custom"><i class="bi {{ card.icon }}"></i><h2>{{ card.title }}</h2><p>{{ card.body }}</p></article>{% endfor %}
+    </section>
+    {% set hero_photos = personal_photos or private_photos %}<aside class="reason-photo">{% if hero_photos %}<img src="{{ url_for('user.photo', slug=slug, photo_id=hero_photos[0].id) }}" alt="{{ profile.full_name }}">{% endif %}<div><strong>Beautiful in strength.<br>Warm in heart.</strong></div></aside>
+  </div>
+  <p class="reason-closing">Your warmth, discipline and support combine into a life that positively influences others. You deserve to be recognised not only for what you do, but for the sincere heart behind it.</p>
+  {% set previous_url=url_for('user.birthday_story',slug=slug) %}{% set continue_url=url_for('user.birthday_interests',slug=slug) %}{% include 'user/_journey_nav.html' %}
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/birthday-page.js') }}"></script>{% endblock %}

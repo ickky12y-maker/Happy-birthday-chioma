@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Make a Birthday Wish{% endblock %}
+{% block meta %}<meta name="robots" content="noindex,nofollow">{% endblock %}
+{% block body %}
+<main class="birthday-page cake-page" data-stage="10" data-slug="{{ slug }}" data-completed="{{ progress.completed_stages }}">
+  <section class="cake-content">
+    <header><span class="eyebrow">Your Birthday Moment</span><h1>Make a Beautiful Wish</h1><p>One wish, three candles and a whole year of possibility waiting ahead.</p></header>
+    <div class="birthday-cake" aria-label="Birthday cake with three candles">
+      <div class="cake-candles"><i class="flame"></i><i class="flame"></i><i class="flame"></i></div>
+      <div class="cake-top"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="cake-middle"></div><div class="cake-base"></div>
+    </div>
+    <button type="button" class="blow-button" id="blowCandles"><i class="bi bi-wind"></i> Blow out the candles</button>
+    <p class="cake-message" id="cakeMessage" aria-live="polite"></p>
+  </section>
+  {% set previous_url=url_for('user.birthday_blessings',slug=slug) %}{% set continue_url=url_for('user.birthday_tribute',slug=slug) %}{% include 'user/_journey_nav.html' %}
+</main>
+<div class="celebration-confetti" id="celebrationConfetti" aria-hidden="true"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/birthday-page.js') }}"></script>{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}World's Best Mom Award{% endblock %}
+{% block meta %}<meta name="robots" content="noindex,nofollow">{% endblock %}
+{% block body %}
+<main class="birthday-page certificate-page" data-stage="12" data-slug="{{ slug }}" data-completed="{{ progress.completed_stages }}">
+  <article class="certificate">
+    <i class="certificate-corner corner-one"></i><i class="certificate-corner corner-two"></i>
+    <span class="certificate-kicker"><i class="bi bi-award-fill"></i> OFFICIAL BIRTHDAY AWARD <i class="bi bi-award-fill"></i></span>
+    <h1>WORLD’S BEST MOM AWARD</h1>
+    <p class="presented">Presented with love and gratitude to</p>
+    <h2>{{ profile.full_name }}</h2>
+    {% set hero_photos = award_photos or personal_photos or private_photos %}{% if hero_photos %}<figure class="certificate-photo"><img src="{{ url_for('user.photo',slug=slug,photo_id=hero_photos[0].id) }}" alt="{{ profile.full_name }}"></figure>{% endif %}
+    <div class="award-seal"><i class="bi bi-heart-fill"></i><strong>LOVE</strong></div>
+    <p class="certificate-description">This certificate honours her kindness, strength, dedication and generosity. It recognises her discipline, her care and support for family, and the positive impact she continues to make in the lives of people around her. Her steady commitment deserves this special celebration.</p>
+    <div class="certificate-date"><span>Presented on</span><strong>{{ settings.birthday_date.strftime('%d %B %Y') if settings and settings.birthday_date else 'This special day' }}</strong></div>
+  </article>
+  <div class="certificate-actions">
+    <a class="journey-button download-certificate" href="{{ url_for('user.birthday_certificate_image',slug=slug) }}" download><i class="bi bi-download"></i><span>Download certificate image</span></a>
+    <a class="journey-button download-certificate" href="{{ url_for('user.birthday_certificate_pdf',slug=slug) }}" download><i class="bi bi-file-earmark-pdf"></i><span>Download certificate PDF</span></a>
+  </div>
+  {% set previous_url=url_for('user.birthday_tribute',slug=slug) %}{% set final_url=url_for('user.birthday_share',slug=slug) %}{% set final_label='Continue to the final surprise' %}{% include 'user/_journey_nav.html' %}
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/birthday-page.js') }}"></script>{% endblock %}

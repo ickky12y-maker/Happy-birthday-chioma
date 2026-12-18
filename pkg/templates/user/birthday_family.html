@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}The Woman Behind the Family{% endblock %}
+{% block meta %}<meta name="robots" content="noindex,nofollow">{% endblock %}
+{% block body %}
+<main class="birthday-page family-page" data-stage="3" data-slug="{{ slug }}" data-completed="{{ progress.completed_stages }}">
+  <header class="story-header"><span class="eyebrow">Behind the Family</span><h1>A Life of Quiet Dedication</h1><p>{{ content('family_tribute_intro', 'Her care is seen in the ordinary responsibilities she faithfully carries and in the love behind every practical act.') }}</p></header>
+  <section class="family-story-grid">
+    <article class="story-copy">
+      <p>Chioma’s dedication to family is both visible and deeply meaningful. She works hard, goes to the market, buys food and clothing for the children, and attends to the household needs that make everyday life possible. Her care is practical: she notices what must be done and makes sure responsibilities are met.</p>
+      <p>Maintaining order in the household takes patience and consistency. It means planning, organising and keeping many details in view. Even after being tired from work, she continues to ensure that the family is cared for. That is the kind of commitment which may not always be named, but which creates a secure and loving environment.</p>
+      <p>She also gives advice and support to the people around her. Her guidance is grounded in concern and experience, and her willingness to help makes a real difference. Family life benefits not only from what she provides, but also from the steadiness she brings.</p>
+    </article>
+    <aside class="family-mosaic">
+      {% for photo in family_photos[:4] %}<figure><img src="{{ url_for('user.photo',slug=slug,photo_id=photo.id) }}" alt="{{ photo.caption or 'A family photograph' }}" loading="lazy"><figcaption>{{ photo.caption or 'A treasured family moment' }}</figcaption></figure>{% else %}<div class="photo-placeholder"><i class="bi bi-house-heart"></i><span>Family photographs will appear here. Add them under Family Pictures in the Photo Library.</span></div>{% endfor %}
+    </aside>
+  </section>
+  <blockquote class="family-closing"><i class="bi bi-quote"></i><p>“Behind the everyday routines is a heart that keeps choosing care, responsibility and family.”</p></blockquote>
+  {% set previous_url=url_for('user.birthday_meet',slug=slug) %}{% set continue_url=url_for('user.birthday_story',slug=slug) %}{% include 'user/_journey_nav.html' %}
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/birthday-page.js') }}"></script>{% endblock %}

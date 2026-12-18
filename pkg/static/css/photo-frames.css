@@ -1,0 +1,113 @@
+.welcome-portrait img,
+.profile-feature figure img,
+.story-portrait img,
+.reason-photo img,
+.letter-photo img,
+.tribute-layout figure img,
+.public-feature-photo img,
+.public-meet-layout figure img,
+.qualities-layout aside img,
+.public-tribute-layout figure img,
+.public-final-layout figure img {
+  box-sizing: border-box;
+  width: 100%;
+  height: min(62svh, 560px);
+  object-fit: cover;
+  object-position: center;
+}
+
+.family-mosaic figure,
+.family-mosaic figure:first-child {
+  grid-row: auto;
+  height: 260px;
+}
+
+.gallery-photo,
+.gallery-photo:nth-child(3n + 1) {
+  height: 300px;
+}
+
+.public-gallery-photo,
+.public-gallery-photo:nth-child(4n + 1) {
+  grid-row: auto;
+  height: 330px;
+}
+
+.family-memory-slideshow .family-memory-image {
+  object-fit: contain;
+  object-position: center;
+  background: #32151e;
+}
+
+.waiting-room .featured-frame img {
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 900px) {
+  .welcome-portrait img,
+  .profile-feature figure img,
+  .story-portrait img,
+  .reason-photo img,
+  .letter-photo img,
+  .tribute-layout figure img,
+  .public-feature-photo img,
+  .public-meet-layout figure img,
+  .qualities-layout aside img,
+  .public-tribute-layout figure img,
+  .public-final-layout figure img {
+    height: 360px;
+  }
+
+  .family-mosaic figure,
+  .family-mosaic figure:first-child {
+    height: 230px;
+  }
+
+  .gallery-photo,
+  .gallery-photo:nth-child(3n + 1) {
+    height: 220px;
+  }
+
+  .public-gallery-photo,
+  .public-gallery-photo:nth-child(4n + 1) {
+    height: 260px;
+  }
+}
+
+@media (max-width: 600px) {
+  .welcome-portrait img,
+  .profile-feature figure img,
+  .story-portrait img,
+  .reason-photo img,
+  .letter-photo img,
+  .tribute-layout figure img,
+  .public-feature-photo img,
+  .public-meet-layout figure img,
+  .qualities-layout aside img,
+  .public-tribute-layout figure img,
+  .public-final-layout figure img {
+    height: 300px;
+  }
+
+  .family-mosaic figure,
+  .family-mosaic figure:first-child {
+    height: 240px;
+  }
+
+  .gallery-photo,
+  .gallery-photo:nth-child(3n + 1) {
+    height: 240px;
+  }
+
+  .public-gallery-photo,
+  .public-gallery-photo:nth-child(4n + 1) {
+    height: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .family-memory-image {
+    transition: none;
+  }
+}

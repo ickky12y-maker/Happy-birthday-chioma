@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Celebrate Chioma Erica Alamu ❤️{% endblock %}
+{% block meta %}<meta name="description" content="{{ public_settings.sharing_description }}"><meta property="og:title" content="{{ public_settings.sharing_title }}"><meta property="og:description" content="{{ public_settings.sharing_description }}"><meta property="og:type" content="website">{% endblock %}
+{% block body %}
+<div class="public-landing" id="publicLanding" aria-label="Public celebration welcome" role="dialog" aria-modal="true">
+  <div class="public-landing-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="public-landing-card">
+    <span class="public-landing-kicker">A Birthday Worth Celebrating</span>
+    <h1>Celebrating<br><strong>Chioma Erica Alamu</strong></h1>
+    <p>Step inside a colourful celebration created with love.</p>
+    <button type="button" id="enterPublicCelebration">Enter the celebration <i class="bi bi-arrow-right"></i></button>
+  </div>
+</div>
+<main class="public-page public-welcome">
+  <div class="public-progress"><span>Celebrating Chioma</span><strong>1 of 9</strong><i><b style="width:11.1%"></b></i></div>
+  <section class="public-welcome-layout">
+    {% if photos %}<figure class="public-feature-photo"><img src="{{ url_for('user.photo',slug=slug,photo_id=photos[0].id) }}" alt="Chioma Erica Alamu"><figcaption><i class="bi bi-stars"></i> A beautiful celebration</figcaption></figure>{% else %}<div class="public-photo-placeholder"><i class="bi bi-person-hearts"></i><span>Celebrating Chioma</span></div>{% endif %}
+    <article>
+      <span class="public-eyebrow">A Birthday Worth Celebrating</span>
+      <h1>HEY THERE! TODAY, WE’RE CELEBRATING SOMEONE SPECIAL! <i class="bi bi-heart-fill"></i></h1>
+      <h2>WELCOME TO CHIOMA ERICA ALAMU’S BIRTHDAY CELEBRATION!</h2>
+      <p>{{ public_settings.welcome_message if public_settings else content('public_welcome') }}</p>
+      <p>Today is a chance to celebrate a woman whose warmth, strength and dedication make the people around her feel supported. Her story is a reminder that kindness matters, that dependable people leave lasting marks, and that every life enriched by care deserves joyful recognition.</p>
+      <p>Join this colourful celebration, discover the qualities that make Chioma special, enjoy the memories shared here, and leave a birthday wish from your heart.</p>
+    </article>
+  </section>
+  <div class="public-floating-decor" aria-hidden="true"><i>🎈</i><i>✦</i><i>🎉</i><i>✿</i></div>
+  {% set stage=1 %}{% include 'user/_public_nav.html' %}
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/public.js') }}"></script>{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}A Tribute to Chioma Erica Alamu{% endblock %}
+{% block meta %}<link rel="stylesheet" href="{{ url_for('static', filename='css/celebration-videos.css') }}">{% endblock %}
+{% block body %}
+<main class="public-page public-tribute">
+  <div class="public-progress"><span>Celebrating Chioma</span><strong>6 of 9</strong><i><b style="width:66.6%"></b></i></div>
+  <section class="public-tribute-layout">
+    {% if photos %}<figure><img src="{{ url_for('user.photo',slug=slug,photo_id=photos[0].id) }}" alt="Chioma Erica Alamu"><figcaption><i class="bi bi-heart-fill"></i> Truly appreciated</figcaption></figure>{% endif %}
+    <article>
+      <span class="public-eyebrow">A Special Tribute</span><h1>A TRIBUTE TO CHIOMA ERICA ALAMU</h1>
+      <p>Kindness gives the world something precious: it makes people feel seen, safe and valued. Chioma’s caring nature brings that beauty into the lives around her. Her warmth is meaningful because it is active, dependable and joined with a genuine desire to support others.</p>
+      <p>Dedication also deserves celebration. When a person continues to meet responsibilities with seriousness, works hard and remains concerned for family and community, that commitment creates stability. Chioma’s hardworking spirit shows the strength of choosing care through action.</p>
+      <p>A supportive person can quietly change the direction of another person’s day. They offer advice, practical help and encouragement. They provide a steady presence that makes progress feel possible. These qualities make Chioma’s positive impact difficult to measure and easy to appreciate.</p>
+      <blockquote><i class="bi bi-quote"></i><span>{{ content('public_tribute') }}</span></blockquote>
+      <p>Today, we celebrate not only a birthday, but the kindness, responsibility and positive influence that Chioma brings wherever she goes.</p>
+    </article>
+  </section>
+  <section class="experience-video-card" data-video-type="cartoon" data-slug="{{ slug }}">
+    <div><span class="eyebrow">Animated Family Tribute</span><h2>A Family Story for Mum</h2><p>A lively cartoon journey where the whole family comes together to say thank you.</p></div>
+    <div class="experience-video-actions"><button type="button" data-action="watch"><i class="bi bi-play-fill"></i> Watch animation</button><button type="button" data-action="download"><i class="bi bi-download"></i> Download animation</button></div>
+  </section>
+  {% set stage=6 %}{% include 'user/_public_nav.html' %}
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/celebration-videos.js', v=2) }}"></script>{% endblock %}

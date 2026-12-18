@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Meet Chioma — Public Celebration{% endblock %}
+{% block body %}
+<main class="public-page public-meet">
+  <div class="public-progress"><span>Celebrating Chioma</span><strong>2 of 9</strong><i><b style="width:22.2%"></b></i></div>
+  <section class="public-meet-layout">
+    {% if photos %}<figure><img src="{{ url_for('user.photo',slug=slug,photo_id=photos[0].id) }}" alt="{{ profile.full_name }}"><div class="public-name-seal"><i class="bi bi-heart-fill"></i>{{ profile.full_name }}</div></figure>{% endif %}
+    <article>
+      <span class="public-eyebrow">Meet Chioma</span><h1>MEET CHIOMA ERICA ALAMU</h1>
+      <p class="public-lead">{{ profile.public_biography }}</p>
+      <p>Chioma is known for the care she gives and the responsibility she carries. Hardworking and disciplined, she approaches the needs around her with determination rather than hesitation. Her warmth makes people feel noticed and valued, while her dependable nature offers comfort during ordinary days and demanding seasons alike.</p>
+      <p>She is generous with support and willing to help the people around her. This combination of practical effort and sincere concern is one of the reasons she deserves celebration. The way she cares is not only about one grand gesture; it is also reflected in the steady choices that help family and community feel supported.</p>
+      <p>Family-oriented and considerate, Chioma brings strength and kindness together. She is the kind of woman whose presence matters, whose dedication inspires appreciation, and whose birthday is an opportunity to honour all that she contributes.</p>
+    </article>
+  </section>
+  <section class="public-character-strip"><div><i class="bi bi-sun-fill"></i><strong>Warm</strong></div><div><i class="bi bi-lightning-charge-fill"></i><strong>Hardworking</strong></div><div><i class="bi bi-shield-check"></i><strong>Disciplined</strong></div><div><i class="bi bi-gift-fill"></i><strong>Generous</strong></div></section>
+  {% set stage=2 %}{% include 'user/_public_nav.html' %}
+</main>
+{% endblock %}

@@ -1,0 +1,1 @@
+document.querySelectorAll('[data-confirm]').forEach(function(button){button.addEventListener('click',function(event){if(!confirm(button.dataset.confirm)){event.preventDefault();}});});

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Birthday Message Wall{% endblock %}
+{% block body %}
+<main class="public-page public-message-wall-page">
+  <div class="public-progress"><span>Celebrating Chioma</span><strong>8 of 9</strong><i><b style="width:88.8%"></b></i></div>
+  <header><span class="public-eyebrow">Words from Loved Ones</span><h1>BIRTHDAY MESSAGE WALL</h1><p>This growing collection holds birthday love from friends and family. Each message is a reminder that Chioma is seen, valued and celebrated.</p></header>
+  <section class="public-message-wall">
+    {% for item in messages %}
+    <article class="public-message-card">
+      <div class="message-card-top"><span class="message-avatar">{{ item.name[:1]|upper }}</span><div><strong>{{ item.name }}</strong><small><i class="bi bi-calendar-heart"></i> {{ item.created_at.strftime('%d %b %Y') }}</small></div></div>
+      {% if item.photo_path %}<div class="message-card-photo"><i class="bi bi-camera-fill"></i> Photograph attached</div>{% endif %}
+      <p>{{ item.message }}</p>
+      <i class="bi bi-chat-heart-fill message-card-icon"></i>
+    </article>
+    {% else %}
+    <div class="public-wall-empty"><i class="bi bi-chat-heart"></i><h2>Be the first to leave a birthday message</h2><p>Your kind words will begin this wall of celebration.</p></div>
+    {% endfor %}
+  </section>
+  <a class="public-add-message" href="{{ url_for('user.public_message_form',slug=slug) }}"><i class="bi bi-plus-circle-fill"></i> Leave another wish</a>
+  {% set stage=8 %}{% include 'user/_public_nav.html' %}
+</main>
+{% endblock %}

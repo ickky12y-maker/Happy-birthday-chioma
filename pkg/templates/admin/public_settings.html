@@ -1,0 +1,8 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+<div class="page-heading"><h1>Public Page Settings</h1></div>
+<form method="post" class="panel form-panel">{{ form.hidden_tag() }}<label>Social sharing title</label>{{ form.sharing_title(class='form-control') }}<label>Social sharing description</label>{{ form.sharing_description(class='form-control', rows=4) }}<label>Public welcome message</label>{{ form.welcome_message(class='form-control', rows=4) }}<button class="btn btn-primary">Save public settings</button></form>
+<section class="panel mt-4"><h2>Preview Public Celebration</h2><div class="preview-actions">
+{% for stage in range(1,10) %}<a class="btn btn-sm btn-outline-primary" target="_blank" href="{{ url_for('admin.preview_public_stage',stage=stage) }}">Page {{ stage }}</a>{% endfor %}
+</div></section>
+{% endblock %}
